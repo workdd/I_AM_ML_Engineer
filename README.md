@@ -38,6 +38,7 @@ ML 관련 참고할만한 논문, 기술 블로그, 오픈소스를 읽고 정�
 
 최근에 추가한 노트입니다. 주제별 전체 목록은 그 아래에 있습니다.
 
+- `2026-11-30` [Open Ontologies: 온톨로지 변경 계획과 검증 가능한 추론 증명서](readings/repos/[20260309]%20fabio-rovai_open-ontologies_온톨로지_변경계획과_검증가능한_추론.md) (GitHub, ef583f5 기준 갱신, NVIDIA Auto Ontology 비교 추가)
 - `2026-11-25` [Anthropic Claude Ship: PR 리뷰, 수정, 승인을 정책 파일로 묶은 세 에이전트](readings/blogs/[20261123]%20Anthropic_Claude_Ship_PR리뷰_수정_승인_에이전트.md) (Claude 블로그)
 - `2026-11-23` [OrionBelt Ontology Builder: Java 없이 브라우저에서 쓰는 OWL, SKOS 온톨로지 워크벤치](readings/repos/[20251125]%20ralforion_orionbelt-ontology-builder_브라우저_OWL_SKOS_온톨로지_워크벤치.md) (GitHub)
 - `2026-11-20` [Sionic AI: 3B 모델이 GRPO로 2027학년도 수능 수학 다수결 만점에 도달한 과정](readings/blogs/[20261120]%20SionicAI_3B모델_수능수학_GRPO_다수결만점.md) (Sionic Tech Blog)
@@ -69,7 +70,6 @@ ML 관련 참고할만한 논문, 기술 블로그, 오픈소스를 읽고 정�
 - `2026-10-28` [NVIDIA Auto Ontology: DB 메타데이터로 만드는 에이전트용 시맨틱 레이어와 Text-to-SQL](readings/repos/[20260427]%20NVIDIA_auto-ontology_에이전트용_시맨틱레이어_TextToSQL.md) (GitHub)
 - `2026-10-28` [토스 SNAP: 작은 모델이 자신 있는 요청만 가져가 LLM 비용 줄이기](readings/blogs/[20261027]%20토스_SNAP_선택적내재화_LLM비용절감.md) (토스 기술 블로그)
 - `2026-10-27` [Dust: 역전파 없이 트랜스포머를 사전학습하기](readings/papers/[20261002]%20Dust_Pretraining_Transformers_Without_Backpropagation.md) (Q Labs Research)
-- `2026-10-27` [Open Ontologies: 온톨로지 변경 계획과 검증 가능한 추론 증명서](readings/repos/[20260309]%20fabio-rovai_open-ontologies_온톨로지_변경계획과_검증가능한_추론.md) (GitHub)
 - `2026-10-27` [Anthropic S-1: 상장 신고서로 본 매출, 컴퓨트, 지배구조](readings/blogs/[20261026]%20Anthropic_S-1_상장신고서_요약.md) (SEC EDGAR)
 - `2026-10-26` [ThinkRail: pi 에이전트를 감싼 IDE와 SPEC.md 그래프](readings/repos/[20260708]%20JetBrains_thinkrail_pi기반_에이전트IDE_SpecGraph.md) (GitHub)
 - `2026-10-23` [DeepInfer: DeepSeek가 공개한 자사 서비스용 추론 엔진과 vLLM 비교](readings/repos/[20261016]%20deepseek-ai_DeepInfer_DeepSeek전용_추론엔진_vLLM비교.md) (GitHub)
@@ -228,7 +228,7 @@ MCP, 멀티 에이전트, 도구 선택, 에이전트를 돌리는 인프라.
 | 2026-04-11 | [late.sh: SSH 한 줄로 들어가는 터미널 클럽하우스](readings/repos/[20260411]%20mpiorowski_late-sh_SSH로_들어가는_터미널_클럽하우스.md) | mpiorowski | `#SSH` `#TUI` `#Rust` `#LLMFirstDocs` `#Kubernetes` |
 | 2026-04-10 | [Omnigraph: 에이전트가 브랜치로 쓰는 타입 그래프 DB](readings/repos/[20260410]%20ModernRelay_omnigraph_브랜치되는_타입_그래프DB.md) | ModernRelay | `#GraphDB` `#Ontology` `#HybridSearch` `#Branching` `#Lance` `#MCP` |
 | 2026-03-22 | [OpenCrab: 에이전트에 MCP로 붙이는 온톨로지 공장](readings/repos/[20260322]%20AlexAI-MCP_OpenCrab_MCP로_붙이는_온톨로지_공장.md) | AlexAI-MCP | `#MCP` `#Ontology` `#KnowledgeGraph` `#GraphRAG` `#ReBAC` |
-| 2026-03-09 | [Open Ontologies: 온톨로지 변경 계획과 검증 가능한 추론 증명서](readings/repos/[20260309]%20fabio-rovai_open-ontologies_온톨로지_변경계획과_검증가능한_추론.md) | fabio-rovai | `#Ontology` `#OWL` `#SHACL` `#MCP` `#FormalVerification` |
+| 2026-03-09 | [Open Ontologies: 온톨로지 변경 계획과 검증 가능한 추론 증명서](readings/repos/[20260309]%20fabio-rovai_open-ontologies_온톨로지_변경계획과_검증가능한_추론.md) | fabio-rovai | `#Ontology` `#OWL` `#SHACL` `#MCP` `#FormalVerification` `#GraphRAG` |
 | 2026-02-19 | [agent-desktop: OS 접근성 트리 기반 데스크톱 앱 조작 프레임워크](readings/repos/[20260219]%20vercel-labs_agent-desktop_접근성트리기반_데스크톱_컴퓨터유즈.md) | Vercel Labs | `#ComputerUse` `#AccessibilityTree` `#DesktopAutomation` `#AIAgent` `#Rust` |
 | 2025-11-25 | [OrionBelt Ontology Builder: Java 없이 브라우저에서 쓰는 OWL, SKOS 온톨로지 워크벤치](readings/repos/[20251125]%20ralforion_orionbelt-ontology-builder_브라우저_OWL_SKOS_온톨로지_워크벤치.md) | RALFORION | `#Ontology` `#OWL` `#SKOS` `#SHACL` `#MCP` |
 | 2025-04-29 | [llm-d: Kubernetes 위 분산 LLM 추론 스택 (KV 인식 라우팅, P/D 분리, 계층 KV 캐시)](readings/repos/[20250429]%20llm-d_llm-d_Kubernetes_분산추론_스택_라우팅과_PD분리.md) | llm-d (CNCF) | `#DistributedInference` `#vLLM` `#PrefixCaching` `#PDDisaggregation` `#KVCache` |
