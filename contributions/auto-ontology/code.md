@@ -1,14 +1,13 @@
-# 코드로 본 기여: #647과 #764, #645와 #674
+# 코드로 본 기여: #647과 #764
 
-내가 쓴 코드가 어디에 있고, 메인테이너 코드와 어떻게 이어지는지 함수 단위로 대조합니다. 코드 링크는 모두 커밋 고정 링크입니다.
+버그가 있던 코드, 내가 고친 #647 코드, 머지된 #764 코드를 함수와 테스트 단위로 대조합니다. 코드 링크는 모두 커밋 고정 링크입니다.
 
 ## 결론
 
 | 항목 | 내용 |
 | --- | --- |
-| 답 | #647의 핵심 아이디어인 "LLM이 고른 key는 저장 값 대신 warehouse 전체 컬럼으로 다시 잰다"는 #764 `_confirm_by_values`에 그대로 살아 있습니다. FK 값 상한 1000개, text cast 재시도도 같습니다. #645의 evidence 저장 코드는 #674에 workdd 작성 커밋 3개로 들어가 있습니다 |
-| 근거 핵심 | #647 `_PROBE_FK_VALUES = 1000`과 #764 `_CAPPED_FK_VALUES = 1000`. #647 `for as_text in (False, True)`와 #764 `_full_counts`의 같은 반복. #674 커밋 `2c3235e9`의 작성자는 workdd |
-| 지금 할 일 | 없습니다. #674 머지를 기다립니다 |
+| 답 | #647의 핵심 아이디어인 "저장 값으로 확인할 수 없는 LLM pick은 warehouse 전체 컬럼으로 다시 잰다"가 #764 `_confirm_by_values`에 있습니다. FK 값 상한 1000개, text cast 재시도, distinct 값 기준 total과 held 측정도 같습니다. #764는 여기에 우연 검정, `TRIM`, timeout 처리, `IN` 기반 측정을 더했습니다 |
+| 근거 핵심 | #647 `_PROBE_FK_VALUES = 1000`과 #764 `_CAPPED_FK_VALUES = 1000`. #647 `for as_text in (False, True)`와 #764 `_full_counts`의 같은 반복. #646 재현 상황과 같은 #764 테스트 `test_pick_beyond_the_stored_values_is_decided_by_the_full_columns` |
 
 | 기준 커밋 | 링크 |
 | --- | --- |
@@ -155,89 +154,36 @@ def _probe_share(df) -> float | None:
 
 #647에서 한계로 적어 둔 것("distinct 값 기준 containment가 row 기준보다 낮아 FK 1개가 여전히 기준 아래")은 #764의 `_beats_chance`가 다루는 경우입니다.
 
-## 4. #645 코드가 #674에 들어간 모습
+## 4. 테스트 대조
 
-[#674](https://github.com/NVIDIA/auto-ontology/pull/674)의 커밋 6개 중 앞 3개가 workdd 작성입니다.
+#647 테스트와 같은 상황을 다루는 #764 테스트입니다. #764 테스트 파일은 [머지 커밋 기준](https://github.com/NVIDIA/auto-ontology/blob/474122419385f24d116590557012959e49532d65/auto_ontology/semantic/tests/test_semantic_fk.py)입니다.
 
-| 커밋 | 작성자 | 변경 |
+| 상황 | #647 | #764 |
 | --- | --- | --- |
-| `2c3235e9` Persist how each semantic FK was resolved | workdd | 12개 파일, +550/-25 |
-| `513109c7` Record the pick's distance when an ambiguous column confirms it | workdd | 3개 파일, +25/-3 |
-| `18cf4b42` Attribute the new migration to its author | workdd | migration 저작권 표기 |
-| `f3537cb7` Record whether the join check confirmed each semantic FK | cafzal | 위에 join 확인 여부 추가 |
-| `8af4e957` List a table's semantic FKs and their evidence in its details | cafzal | 테이블 상세 화면에 표시 |
-| `ae33cc19` Annotate the semantic FK evidence test helpers | cafzal | 테스트 정리 |
+| FK 값이 key 저장 값 20개 범위 밖 (#646 재현) | `test_pick_outside_the_stored_key_range_is_confirmed_in_the_warehouse` | `test_pick_beyond_the_stored_values_is_decided_by_the_full_columns` (L354) |
+| 저장 범위에 걸린 값이 고아 코드뿐 | `test_pick_whose_stored_overlap_is_only_orphans_is_confirmed_in_the_warehouse` | `_confirm_by_values`의 `truncated` 분기 |
+| 실제 SQLite에서 distinct 값 기준 비율 | `test_containment_probe_counts_distinct_fk_values_held_by_the_key` | `test_full_containment_counts_distinct_values_over_both_columns` (L380) |
+| 타입 오류 뒤 text 재시도 | `test_a_probe_that_cannot_run_confirms_nothing_after_a_text_retry` | `test_a_type_mismatch_is_retried_as_text` (L662) |
+| 기준 아래면 버림 | `test_pick_the_warehouse_finds_below_the_threshold_is_not_confirmed` | `test_pick_held_as_often_as_chance_is_not_taken` (우연 검정까지 통과 못 하면 버림) |
+| pick 외 hit | `test_hits_the_llm_did_not_pick_are_not_probed` (재지 않음) | `test_a_hit_overruling_the_llm_needs_the_full_columns` (전체 컬럼으로 재야만 LLM을 뒤집음) |
 
-### 4-1. 저장 스키마 (`2c3235e9`)
-
-alembic migration `56fca9b01e20_add_semantic_fk_evidence.py`가 `column__semantic_fk`에 컬럼 4개와 check constraint를 더합니다.
+#764의 L354 테스트는 FK `manager.player_id`의 값(`actama99`, `adairbi99`)이 key `player.player_id`의 저장 값 20개(`aa00`~`aa19`) 뒤에서 시작하는 상황입니다. #646 재현 코드의 `P15000`이 `P10000`~`P10019` 뒤에 있는 것과 같은 구조입니다.
 
 ```python
-op.add_column("column__semantic_fk", sa.Column("method", sa.Text(), nullable=True))
-op.add_column("column__semantic_fk", sa.Column("containment", sa.Float(), nullable=True))
-op.add_column("column__semantic_fk", sa.Column("vector_distance", sa.Float(), nullable=True))
-op.add_column("column__semantic_fk", sa.Column("rationale", sa.Text(), nullable=True))
-op.create_check_constraint(
-    op.f("ck_column__semantic_fk_method_value"),
-    "column__semantic_fk",
-    "method IS NULL OR method IN "
-    "('declared', 'llm_pick', 'value_confirmed', 'value_match')",
-)
+def test_pick_beyond_the_stored_values_is_decided_by_the_full_columns() -> None:
+    """``manager.player_id`` starts after ``player.player_id``'s 20 lowest ids."""
+    key_values = [f"aa{i:02d}" for i in range(20)]
+    keys = _keys([_key_row("player-id", "table-2", key_values)])
+    values = ["actama99", "adairbi99"]
+    hits = [_hit("player-id", "table-2")]
+
+    with patch("auto_ontology.semantic.semantic_fk._full_counts",
+               return_value=semantic_fk._Counts(99, 100)):
+        assert semantic_fk._confirm_by_values(
+            _fk_column(values), values, hits, "player-id", keys) == "player-id"
+    with patch("auto_ontology.semantic.semantic_fk._full_counts", return_value=None):
+        assert semantic_fk._confirm_by_values(
+            _fk_column(values), values, hits, "player-id", keys) is None
 ```
 
-| 컬럼 | 뜻 |
-| --- | --- |
-| `method` | `declared`, `llm_pick`, `value_confirmed`, `value_match` 중 하나. 선언된 FK인지 추론인지 구분 |
-| `containment` | FK의 비교 가능한 값 중 key에 있는 비율 |
-| `vector_distance` | 고른 vector hit의 retriever 거리 |
-| `rationale` | LLM이 밝힌 pick 이유 |
-
-이전에 만든 edge, evidence 없이 import된 edge는 넷 다 `NULL`입니다.
-
-### 4-2. 측정값을 버리지 않고 모으기 (`2c3235e9`)
-
-compile은 원래 containment, 거리, LLM 이유를 다 계산하고 버렸습니다. resolver는 attribute id만 돌려주므로, 호출하는 쪽이 `_Trace`를 넘겨 채우게 했습니다.
-
-```python
-@dataclass
-class _Trace:
-    method: str | None = None
-    containment: float | None = None
-    vector_distance: float | None = None
-    rationale: str | None = None
-
-    def evidence(self) -> SemanticFkEvidence | None:
-        if self.method is None:
-            return None
-        return SemanticFkEvidence(method=self.method, containment=self.containment,
-                                  vector_distance=self.vector_distance,
-                                  rationale=self.rationale)
-```
-
-```python
-# _resolve_semantic_fks
-trace = _Trace()
-attr_id = _resolve_via_vdb(col, retriever, database_name, keys, families, trace=trace)
-if attr_id and merge_semantic_fk(col["id"], attr_id, trace.evidence()):
-    ...
-# 선언된 FK
-merge_semantic_fk(col["id"], attr_id, SemanticFkEvidence(method="declared"))
-```
-
-model export와 import(`dal/model_interchange.py`, `server/model_interchange/schemas.py`)에도 네 값을 실어, 모델을 옮겨도 근거가 따라가게 했습니다.
-
-### 4-3. 리뷰 반영 (`513109c7`)
-
-ambiguous 컬럼이면 hit 목록을 비웠는데, 그 바람에 확인된 pick의 거리도 사라졌습니다. 목록은 그대로 두고 대체 후보만 비우게 고쳤습니다.
-
-```python
-# 전
-if is_value_search_ambiguous(str(col.get("name") or ""), fk_values):
-    hits = []
-for hit in sorted(hits, key=_hit_score):
-# 후
-fallbacks = (
-    [] if is_value_search_ambiguous(str(col.get("name") or ""), fk_values) else hits
-)
-for hit in sorted(fallbacks, key=_hit_score):
-```
+#647에만 있고 #764에는 없는 테스트는 자기 참조 계층(`test_department_self_reference_outside_stored_key_range`, cafzal 공동 작성)과 mock 결과 방어(`test_probe_share_ignores_anything_but_a_frame`)입니다.
