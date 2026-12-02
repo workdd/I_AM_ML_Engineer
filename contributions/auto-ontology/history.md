@@ -36,6 +36,7 @@ semantic FK 확인 버그 #646과 수정 PR #647이 열리고, 메인테이너 P
 | 새 테스트 | 7개 (cafzal 패치 전), 그중 5개는 main에서 실패 |
 | 전체 테스트 | `uv run pytest auto_ontology dev_tools -q` 2559개 통과. kumo extra가 필요한 18개는 main에서도 같은 이유로 실패 |
 | 정적 검사 | `ruff check`, `ruff format --check` 통과 |
-| CI | CodeRabbit 통과. fork에서 Ruff, Pytest (Postgres fixture), 서버 이미지 빌드, backend spec 검사 모두 통과 |
+| CI | CodeRabbit 통과. fork에서 Ruff, Pytest (Postgres fixture), 서버 이미지 빌드, backend spec 검사 모두 통과. 원본 레포의 workflow 4개는 job 0개인 채로 failure로 표시되어 실제로 돈 적이 없음 (`1dd1e33b`, `517186c8` 모두) |
+| code owner 리뷰 | 리뷰 요청만 있고 리뷰 없음 |
 | cafzal 패치 적용 후 | semantic 테스트 246개 통과 |
 | 실제 데이터 | 원본 private DB 재컴파일: 버려졌던 FK가 생성됨. 틀린 pick은 모두 0%로 측정되어 잘못된 edge 없음. FK 1개는 여전히 기준 아래 |
