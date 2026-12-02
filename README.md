@@ -236,6 +236,14 @@ MCP, 멀티 에이전트, 도구 선택, 에이전트를 돌리는 인프라.
 | 2023-05-10 | [Opik: LLM 관측·평가 플랫폼과 Langfuse 비교](readings/repos/[20230510]%20comet-ml_opik_LLM관측평가_플랫폼_Langfuse비교.md) | comet-ml | `#LLMObservability` `#LLMasJudge` `#Langfuse` `#ClickHouse` `#SelfHosting` |
 | 2019-03-01 | [Ghidra: NSA가 공개한 리버스 엔지니어링 프레임워크](readings/repos/[20190301]%20NationalSecurityAgency_ghidra_리버스엔지니어링_프레임워크.md) | NationalSecurityAgency | `#ReverseEngineering` `#Decompiler` `#IR` `#BinarySimilarity` `#NSA` |
 
+## Open Source Contributions
+
+오픈소스에 올린 이슈와 PR이 어떻게 처리됐는지, 코드가 어디에 남았는지 정리합니다.
+
+| 프로젝트 | 내용 |
+| --- | --- |
+| [NVIDIA auto-ontology](contributions/auto-ontology/README.md) | semantic FK 확인 버그 보고(#646)와 수정 PR(#647)이 메인테이너 PR #764로 반영된 과정, #645 코드의 #674 반영 |
+
 ## Interview Prep
 
 `interviews/` 에 질문별 답변과 기업별 출제 경향을 정리합니다.
@@ -266,6 +274,7 @@ I_AM_ML_Engineer/
 │   ├── blogs/             # 기술 블로그
 │   ├── repos/             # 오픈소스 저장소·도구
 │   └── _maps/             # 노트 사이의 관계를 그린 지도
+├── contributions/         # 오픈소스 기여 정리 (이슈, PR 히스토리와 코드)
 ├── interviews/            # 면접 질문 정리와 기업별 출제 경향
 ├── experiments/           # 실습 노트북 (직접 구현)
 │   ├── basics/            # ML/DL 기초

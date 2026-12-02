@@ -22,6 +22,9 @@ TREES = [
     ("docs_assets", "docs_assets"),  # 사이트 스크립트(수식 렌더 설정)
 ]
 
+# 오픈소스 기여 정리. 프로젝트마다 README.md 가 첫 쪽이라 index.md 로 옮긴다
+CONTRIBUTIONS = ROOT / "contributions"
+
 GITHUB_BLOB = "https://github.com/workdd/I_AM_ML_Engineer/blob/main"
 # 사이트에 복사하지 않는 디렉터리. 이쪽 링크는 GitHub 로 돌린다
 EXTERNAL_DIRS = ("experiments/", "deep_learning/")
@@ -184,9 +187,31 @@ def _link_out(path: Path) -> None:
         target = m.group(2)
         if target.startswith(EXTERNAL_DIRS):
             return f"[{m.group(1)}]({GITHUB_BLOB}/{target})"
+        if target.startswith("contributions/") and target.endswith("/README.md"):
+            # 사이트에서는 기여 폴더의 README.md 가 index.md 다
+            return f"[{m.group(1)}]({target[:-len('README.md')]}index.md)"
         return m.group(0)
 
     path.write_text(re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, text), encoding="utf-8")
+
+
+def copy_contributions() -> list[tuple[str, str, list[tuple[str, str]]]]:
+    """contributions/<프로젝트>/ 를 docs/ 로 옮기고 (제목, 첫 쪽, [(제목, 쪽)]) 를 돌려준다."""
+    out = []
+    if not CONTRIBUTIONS.exists():
+        return out
+    for src in sorted(d for d in CONTRIBUTIONS.iterdir() if d.is_dir()):
+        if not (src / "README.md").exists():
+            continue
+        dst = DOCS / "contributions" / src.name
+        shutil.copytree(src, dst)
+        (dst / "README.md").rename(dst / "index.md")
+        _postprocess(dst)
+        index = dst / "index.md"
+        pages = [(title_of(f), f.relative_to(DOCS).as_posix())
+                 for f in sorted(dst.glob("*.md")) if f.name != "index.md"]
+        out.append((title_of(index), index.relative_to(DOCS).as_posix(), pages))
+    return out
 
 
 def collect_notes() -> dict[str, list[Path]]:
@@ -200,7 +225,7 @@ def collect_notes() -> dict[str, list[Path]]:
     return groups
 
 
-def write_summary(groups: dict[str, list[Path]], books=()) -> None:
+def write_summary(groups: dict[str, list[Path]], books=(), contributions=()) -> None:
     """literate-nav 는 빈 줄 없는 하나의 목록을 요구한다."""
     lines = ["* [홈](index.md)"]
 
@@ -227,6 +252,13 @@ def write_summary(groups: dict[str, list[Path]], books=()) -> None:
         for n in notes:
             lines.append(f"    * [{title_of(n)}]({n.relative_to(DOCS).as_posix()})")
 
+    if contributions:
+        lines.append("* 오픈소스 기여")
+        for title, index, pages in contributions:
+            lines.append(f"    * [{title}]({index})")
+            for page_title, rel in pages:
+                lines.append(f"        * [{page_title}]({rel})")
+
     iv = DOCS / "interviews"
     if iv.exists():
         lines.append("* 면접 준비")
@@ -241,10 +273,11 @@ def write_summary(groups: dict[str, list[Path]], books=()) -> None:
 def main() -> None:
     copy_trees()
     books = copy_books()
+    contributions = copy_contributions()
     groups = collect_notes()
-    write_summary(groups, books)
+    write_summary(groups, books, contributions)
     total = sum(len(v) for v in groups.values())
-    print(f"docs/ 조립 완료: 노트 {total}건, 책 {len(books)}권")
+    print(f"docs/ 조립 완료: 노트 {total}건, 책 {len(books)}권, 기여 {len(contributions)}건")
     for label, key in TOPIC_ORDER:
         print(f"  {label}: {len(groups.get(key, []))}건")
 

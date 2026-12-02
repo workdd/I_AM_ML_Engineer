@@ -8,6 +8,7 @@ on:
       - "interviews/**"
       - "practical_tips/**"
       - "books/**"
+      - "contributions/**"
       - "docs_assets/**"
       - "README.md"
       - "mkdocs.yml"
