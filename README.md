@@ -242,7 +242,7 @@ MCP, 멀티 에이전트, 도구 선택, 에이전트를 돌리는 인프라.
 
 | 프로젝트 | 내용 |
 | --- | --- |
-| [NVIDIA auto-ontology](contributions/auto-ontology/README.md) | semantic FK 확인 버그 보고(#646)와 수정 PR(#647)이 메인테이너 PR #764로 머지되기까지 내가 기여한 부분과 코드 대조. evidence 저장 PR #645가 #674를 거쳐 #952로 넘어간 기록 |
+| [NVIDIA auto-ontology](contributions/auto-ontology/README.md) | semantic FK 확인 버그 보고(#646)와 수정 PR(#647)이 메인테이너 PR #764로 머지되기까지 내가 기여한 부분과 코드 대조. evidence 저장 PR #645가 #674를 거쳐 #952로 머지되어 co-author로 남은 기록 |
 
 ## Interview Prep
 

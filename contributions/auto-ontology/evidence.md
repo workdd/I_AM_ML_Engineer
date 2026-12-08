@@ -1,15 +1,15 @@
 # semantic FK evidence 저장: #645 → #674 → #952
 
-semantic FK 마다 어떻게 정해졌는지(method, containment, vector distance, rationale)를 저장하자는 내 PR #645가, cafzal의 #674를 거쳐 메인테이너 ftatiana-nv의 #952로 넘어가기까지의 기록입니다. 시각은 UTC입니다.
+semantic FK 마다 어떻게 정해졌는지(method, containment, vector distance, rationale)를 저장하자는 내 PR #645가, cafzal의 #674를 거쳐 메인테이너 ftatiana-nv의 #952로 머지되기까지의 기록입니다. 시각은 UTC입니다.
 
 ## 결론
 
 | 항목 | 내용 |
 | --- | --- |
-| 답 | #952의 저장 구조와 추적 코드는 #645 설계 그대로입니다. 다만 #952 커밋 4개는 모두 ftatiana-nv 작성이라, #952가 머지되면 main 커밋 기록에는 내 이름이 남지 않을 가능성이 큽니다 |
-| 근거 핵심 | #952 head `733f4922`의 마이그레이션은 #645의 revision `56fca9b01e20`을 그대로 쓰고, 파일 머리에 `Copyright (c) 2026 workdd`가 남아 있습니다. `_Trace`, `SemanticFkEvidence`, `method` 값 4개도 #645에서 온 것입니다. #674 본문에 있던 `Co-authored-by: 최재강` 줄과 "Thanks to @workdd" 문장은 #952 본문에 없습니다 |
+| 답 | #952가 2026-12-08에 main에 머지됐고, 첫 커밋 [`7b8602cf`](https://github.com/NVIDIA/auto-ontology/commit/7b8602cfca251253a1ebc5d5c9d56bcd71ab0bef)에 `Co-authored-by: 최재강`이 들어가 있습니다. NVIDIA/auto-ontology main에 내 이름이 커밋으로 남은 첫 기여입니다 |
+| 근거 핵심 | main의 마이그레이션 [`56fca9b01e20_add_semantic_fk_evidence.py`](https://github.com/NVIDIA/auto-ontology/blob/30d2800eb8468c84a299d7978cc409f1c6b07759/alembic/versions/56fca9b01e20_add_semantic_fk_evidence.py#L1-L3) 첫 줄이 `Copyright (c) 2026 workdd`입니다. `_Trace`, `SemanticFkEvidence`, `method` 값 4개도 #645에서 온 것입니다 |
+| 경위 | #952는 처음에 커밋을 새로 쓰면서 내 저자 표시가 빠져 있었습니다. 내가 확인을 요청하자 ftatiana-nv가 "squashing the work into one commit dropped your authorship, which wasn't intended"라며 4시간 46분 만에 co-author를 추가하고 머지했습니다 |
 | 출발점 | provenance와 confidence라는 큰 방향은 cafzal의 #260(09-13)입니다. 그 가운데 semantic FK evidence를 어떤 컬럼에 어떤 값으로 저장할지 정하고 처음 구현한 것이 #645입니다. cafzal은 이것으로 #663을 만들며 "reference implementation in #645"라고 적었습니다 |
-| 현재 (12-08) | #952 OPEN, MERGEABLE, 리뷰 대기. #674 OPEN, CONFLICTING. #645 OPEN |
 
 ## 타임라인
 
@@ -27,10 +27,13 @@ semantic FK 마다 어떻게 정해졌는지(method, containment, vector distanc
 | 11-24 ~ 12-07 | | #674, #645 모두 리뷰 없음. 그사이 #764가 `_confirm_by_values`를 다시 짜서 머지됨 (12-01) |
 | 12-07 14:26 | ftatiana-nv | [#952](https://github.com/NVIDIA/auto-ontology/pull/952) "Record how each semantic FK edge was chosen" 등록. 커밋 4개 모두 ftatiana-nv. +1554/-49. "Fixes #663, Part of #672, Builds on #674" |
 | 12-07 14:28 | ftatiana-nv | #674 [댓글](https://github.com/NVIDIA/auto-ontology/pull/674#issuecomment-7485142938): "Continued in #952, which builds on this PR: rebased onto current main ... Thanks for the work here." |
+| 12-08 04:10 | workdd | #952 [댓글](https://github.com/NVIDIA/auto-ontology/pull/952#issuecomment-7505593471): #674가 내 커밋 3개를 저자 그대로 담았고 cafzal이 공로가 남는다고 했던 점을 밝히고, co-author 추가를 요청 |
+| 12-08 08:56 | ftatiana-nv | 답변: "you're right: squashing the work into one commit dropped your authorship, which wasn't intended." 첫 커밋 `7b8602cf`에 workdd, cafzal `Co-authored-by` 추가, 본문에 #645와 #674 크레딧 추가. "The code is unchanged." |
+| 12-08 09:00 | ftatiana-nv | #952 머지 (merge commit `db8f4c49`). `7b8602cf`가 main에 들어감 |
 
 ## #952에 남은 #645 코드
 
-#645 마지막 커밋 `18cf4b42`과 #952 head `733f4922`를 비교한 결과입니다.
+#645 마지막 커밋 `18cf4b42`과 #952 head `733f4922`(co-author 추가 전, 코드는 머지본과 같음)를 비교한 결과입니다.
 
 | #645에서 만든 것 | #952에서 | 비고 |
 | --- | --- | --- |
@@ -50,14 +53,13 @@ semantic FK 마다 어떻게 정해졌는지(method, containment, vector distanc
 | #674 (cafzal) | `join_verified` (#505 join 확인 결과), `GET /api/exploration/tables/{table_id}/details`의 `semantic_fks`, MCP `describe_table` 노출 |
 | #952 (ftatiana-nv) | 현재 main으로 rebase. full-count와 chance-test 확인 경로의 containment와 distance 기록. coincidence guard가 의미만으로 남긴 edge를 `meaning_judged`로 구분. extension table 처리 결과를 `extension_key`로 기록 |
 
-## 이름이 남는 자리
+## 이름이 남은 자리
 
-| 자리 | #674로 머지됐다면 | #952로 머지되면 |
-| --- | --- | --- |
-| 커밋 작성자 | workdd 3개, cafzal 3개 | ftatiana-nv 4개 |
-| squash 커밋의 `Co-authored-by` | 커밋 작성자에서 자동으로 붙음. 본문에도 직접 적혀 있음 | 붙을 커밋 작성자가 없음. 메인테이너가 직접 넣지 않으면 남지 않음 (판단) |
-| PR 본문 | "builds on @workdd's #645", "Thanks to @workdd" | #645, workdd 언급 없음. "Builds on #674"만 있음 |
-| 코드 | 마이그레이션 SPDX 줄 `Copyright (c) 2026 workdd` | 같은 줄이 남아 있음 |
-| 이슈 | #663 "Reported by @workdd ... reference implementation in #645" | 같음 (이슈는 그대로) |
+| 자리 | 내용 |
+| --- | --- |
+| 커밋 | [`7b8602cf`](https://github.com/NVIDIA/auto-ontology/commit/7b8602cfca251253a1ebc5d5c9d56bcd71ab0bef) `Co-authored-by: 최재강 <28581495+workdd@users.noreply.github.com>`, `Co-authored-by: Cameron Afzal` |
+| 코드 | main 마이그레이션 첫 줄 `# SPDX-FileCopyrightText: Copyright (c) 2026 workdd` |
+| PR 본문 | #952 본문에 #645, #674 크레딧 |
+| 이슈 | #663 "Reported by @workdd in #260, with a reference implementation in #645" |
 
-이 레포는 squash 머지를 쓰고, PR 안에 다른 사람이 작성한 커밋이 있으면 squash 커밋에 `Co-authored-by`가 붙습니다 (예: #854, #868 머지 커밋). #764도 커밋을 새로 써서 #647 공로가 커밋 기록에 남지 않았습니다. 이번이 같은 경우의 두 번째입니다.
+커밋을 새로 쓰는 대체 PR은 원작자 커밋이 빠지기 쉽습니다. 이 레포에서도 #764가 #647을 대체할 때 커밋 기록에 #647 공로가 남지 않았습니다. 반대로 #868은 #799의 커밋을 "unchanged, with its author" 그대로 살렸습니다. #952는 처음에 커밋을 새로 썼다가, 요청을 받고 co-author를 추가했습니다.
