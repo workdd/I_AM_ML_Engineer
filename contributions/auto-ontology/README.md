@@ -1,6 +1,6 @@
-# NVIDIA auto-ontology 기여 정리: semantic FK 확인 버그 (#646, #647 → #764)
+# NVIDIA auto-ontology 기여 정리: semantic FK (#646, #647 → #764, #645 → #952)
 
-[NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)에서 내가 보고한 이슈 #646과 수정 PR #647이 메인테이너 PR #764로 머지되어 닫혔습니다. 그 과정에서 내가 기여한 부분을 정리합니다.
+[NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)에서 내가 보고한 이슈 #646과 수정 PR #647이 메인테이너 PR #764로 머지되어 닫혔습니다. 그 과정에서 내가 기여한 부분을 정리합니다. semantic FK evidence 저장 PR #645가 #674를 거쳐 #952로 넘어간 기록은 [evidence.md](evidence.md)에 따로 있습니다.
 
 ## 결론
 
@@ -81,3 +81,4 @@ CONTRIBUTING.md 규칙상 외부 기여자 PR은 메인테이너가 workflow를 
 | --- | --- |
 | [history.md](history.md) | #646 등록부터 #764 머지와 두 항목이 닫히기까지의 타임라인 |
 | [code.md](code.md) | 버그 코드, #647 코드, #764 코드를 함수와 테스트 단위로 대조 |
+| [evidence.md](evidence.md) | #645 → #674 → #952 타임라인, #952에 남은 #645 코드, 이름이 남는 자리 |
