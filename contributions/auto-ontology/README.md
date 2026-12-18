@@ -1,8 +1,42 @@
-# NVIDIA auto-ontology 기여 정리: semantic FK (#646, #647 → #764, #645 → #952)
+# NVIDIA auto-ontology 기여 정리
 
-[NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)에서 내가 보고한 이슈 #646과 수정 PR #647이 메인테이너 PR #764로 머지되어 닫혔습니다. 그 과정에서 내가 기여한 부분을 정리합니다. semantic FK evidence 저장 PR #645가 #674를 거쳐 #952로 머지되고 co-author로 남은 기록은 [evidence.md](evidence.md)에 따로 있습니다.
+[NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)에 낸 issue와 PR 전체의 현황과, 항목별로 무엇이 남았는지 정리합니다. 기준일은 2026-12-18입니다.
 
 ## 결론
+
+| 항목 | 내용 |
+| --- | --- |
+| 답 | main에 co-author로 들어간 커밋이 2개입니다. 내 PR이 그대로 머지된 것은 없고, 세 건 모두 메인테이너 PR이 같은 문제를 다시 풀면서 대체됐습니다. 대체 PR 본문이나 닫는 댓글에는 모두 내 이름이 남았습니다 |
+| 근거 핵심 | `7b8602cf`(#952, #645에서 시작)와 `04921307`(#969, #674 몫)에 `Co-authored-by: 최재강`. main 마이그레이션 첫 줄 `Copyright (c) 2026 workdd`. 인정받은 것은 버그 재현(#646)과 측정(#567의 763쌍 중 146쌍)이었습니다 |
+| 답하지 않은 댓글 | #567 닫는 댓글(12-09, ftatiana-nv). 대안 경로 표시를 #969 위에 다시 내도 된다는 내용 |
+| 멈춘 것 | #562 AGE projection. 리뷰 0건, main보다 550커밋 뒤처져 충돌 상태 |
+
+## 전체 현황
+
+| 주제 | 내 issue, PR | 결과 | 이름이 남은 자리 | 자세히 |
+| --- | --- | --- | --- | --- |
+| semantic FK 값 확인 버그 | issue #646, PR #647 | #764로 대체, 12-01 닫힘 | 닫는 댓글 "included there in a broader form" | 아래 절, [history.md](history.md), [code.md](code.md) |
+| semantic FK 근거 저장 | PR #645 | #674 → #952로 머지, 12-08 | 커밋 `7b8602cf` co-author, 마이그레이션 저작권 줄, #663 "Reported by @workdd" | [evidence.md](evidence.md) |
+| 테이블 상세의 FK 근거 표시 | (#645를 cafzal이 #674로 확장) | #969에 포함, 12-09 머지 | 커밋 `04921307` co-author | [evidence.md](evidence.md) |
+| join 경로 순위 | issue #501, PR #567 | #969로 대체, 12-09 닫힘 | #969 본문 "Related: #567 by @workdd", 닫는 댓글의 측정 인정 | [join-routes.md](join-routes.md) |
+| 자기 참조 계층 키 누락 | #260 댓글로 보고 → cafzal이 issue #669 등록 | 원인은 #646으로 확인, #764로 해결. issue는 열려 있음 | #669 "Reported by @workdd" | 아래 절 7번 |
+| AGE graph projection | issue #500, PR #562 | 열림. 리뷰 없음, 충돌 | 없음 | 아래 「열려 있는 것」 |
+
+## 열려 있는 것
+
+| 항목 | 상태 | 할 수 있는 것 |
+| --- | --- | --- |
+| PR [#562](https://github.com/NVIDIA/auto-ontology/pull/562) AGE projection (+3,376/-3) | 11-18 등록 뒤 봇 리뷰만. 12-18 기준 `CONFLICTING`, main보다 550커밋 뒤 | #500에 범위를 메인테이너에게 먼저 묻고, 원하면 작게 다시 냄. 반응이 없으면 닫음 |
+| issue [#500](https://github.com/NVIDIA/auto-ontology/issues/500) | 11-18 이후 반응 없음. 마지막 댓글은 내 측정(Pagila 325쌍 중 46쌍에 경로 2개 이상, 4홉 경로 나열 p50 Cypher 1146.78 ms, 재귀 CTE 1.44 ms) | 위와 같음 |
+| issue [#501](https://github.com/NVIDIA/auto-ontology/issues/501) | 열림. 순위 부분은 #969가 처리 | 대안 경로 표시 PR을 내면 함께 정리 |
+| issue [#669](https://github.com/NVIDIA/auto-ontology/issues/669) | 열림. 마지막 댓글은 내 재검증(11-26). 원인 #646은 #764로 해결됨 | 닫아도 되는지 물을 수 있음 |
+| issue [#260](https://github.com/NVIDIA/auto-ontology/issues/260) | 열림. cafzal의 큰 방향(provenance, confidence). 첫 단계 #663은 #952로 닫힘 | 없음 |
+
+## semantic FK 값 확인: #646, #647 → #764
+
+내가 보고한 이슈 #646과 수정 PR #647이 메인테이너 PR #764로 머지되어 닫힌 과정에서 내가 기여한 부분입니다.
+
+### 요약
 
 | 항목 | 내용 |
 | --- | --- |
@@ -11,7 +45,7 @@
 | 형식상 크레딧 | #764의 커밋 26개는 모두 polazilber 작성입니다. #764 본문에는 #646, #647 링크가 없습니다. 기여 기록은 두 닫는 댓글에 남아 있습니다 |
 | #647이 닫힌 이유 | 메인테이너가 밝힌 이유는 "#764가 같은 확인을 더 넓은 형태로 담았고, Spider2에서 #647이 되살린 2건과 나머지 대부분을 처리한다" 입니다. 코드로 보면 #647은 LLM pick 한 경우만 다뤘고, ClickHouse에서 틀리는 `LEFT JOIN` 측정과 표본 1000개 측정이 남아 있었습니다. 절차로 보면 #647은 code owner 리뷰를 한 번도 받지 못했고, #764는 code owner 승인을 43분 만에 받았습니다. 자세한 내용은 아래 「#647이 닫히고 #764로 대체된 이유」 절에 있습니다 |
 
-## 내가 기여한 부분
+### 내가 기여한 부분
 
 | # | 기여 | 어디에 남았나 |
 | --- | --- | --- |
@@ -26,9 +60,9 @@
 
 Spider2에서 #647이 거부된 pick 15개 중 2개를 되살렸다는 수치는 메인테이너가 측정해 닫는 댓글에 적은 값입니다.
 
-## #647이 닫히고 #764로 대체된 이유
+### #647이 닫히고 #764로 대체된 이유
 
-### 1. 메인테이너가 밝힌 이유 (사실)
+#### 1. 메인테이너가 밝힌 이유 (사실)
 
 polazilber가 #647을 닫으며 남긴 [댓글](https://github.com/NVIDIA/auto-ontology/pull/647#issuecomment-7305025001) 원문입니다.
 
@@ -40,7 +74,7 @@ polazilber가 #647을 닫으며 남긴 [댓글](https://github.com/NVIDIA/auto-o
 | included in a broader form | #647의 warehouse 확인이 #764에 들어 있음 |
 | 2 of the 15 vs most of the rest | 메인테이너가 #647을 Spider2로 직접 돌려 봄. 같은 벤치마크에서 #764가 더 많이 되살림 |
 
-### 2. 코드로 본 차이 (코드 대조에서 나온 판단)
+#### 2. 코드로 본 차이 (코드 대조에서 나온 판단)
 
 #764가 더 넓게 처리하는 경우들입니다. 자세한 코드는 [code.md](code.md) 3절에 있습니다.
 
@@ -55,7 +89,7 @@ polazilber가 #647을 닫으며 남긴 [댓글](https://github.com/NVIDIA/auto-o
 
 두 PR은 같은 함수 `_confirm_by_values`를 고칩니다. #764가 이 함수를 다시 짰기 때문에 #647은 그 위에 그대로 얹을 수 없습니다.
 
-### 3. 절차로 본 차이 (사실)
+#### 3. 절차로 본 차이 (사실)
 
 | 항목 | #647 | #764 |
 | --- | --- | --- |
@@ -66,7 +100,7 @@ polazilber가 #647을 닫으며 남긴 [댓글](https://github.com/NVIDIA/auto-o
 
 CONTRIBUTING.md 규칙상 외부 기여자 PR은 메인테이너가 workflow를 승인해야 CI가 돌고, code owner가 승인해야 머지됩니다. #647은 두 단계 모두 거치지 못한 상태에서 #764가 먼저 머지됐습니다.
 
-### 정리
+#### 정리
 
 | 구분 | 내용 |
 | --- | --- |
@@ -81,4 +115,5 @@ CONTRIBUTING.md 규칙상 외부 기여자 PR은 메인테이너가 workflow를 
 | --- | --- |
 | [history.md](history.md) | #646 등록부터 #764 머지와 두 항목이 닫히기까지의 타임라인 |
 | [code.md](code.md) | 버그 코드, #647 코드, #764 코드를 함수와 테스트 단위로 대조 |
+| [join-routes.md](join-routes.md) | #501 → #567 → #969 타임라인, #567과 #969 비교, 후속 PR 기회 |
 | [evidence.md](evidence.md) | #645 → #674 → #952 타임라인, #952에 남은 #645 코드, co-author와 저작권 줄 |
