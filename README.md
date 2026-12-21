@@ -38,6 +38,7 @@ ML 관련 참고할만한 논문, 기술 블로그, 오픈소스를 읽고 정�
 
 최근에 추가한 노트입니다. 주제별 전체 목록은 그 아래에 있습니다.
 
+- `2026-12-21` [Rattle: 실행 파일의 바이트까지 증명하는 Rust 계열 언어와 증명 보조기 AnTT, x86 형식 모델](readings/repos/[20261217]%20anthropics_rattle_실행파일까지_검증하는_Rust계열_언어.md) (GitHub)
 - `2026-11-30` [Open Ontologies: 온톨로지 변경 계획과 검증 가능한 추론 증명서](readings/repos/[20260309]%20fabio-rovai_open-ontologies_온톨로지_변경계획과_검증가능한_추론.md) (GitHub, ef583f5 기준 갱신, NVIDIA Auto Ontology 비교 추가)
 - `2026-11-25` [Anthropic Claude Ship: PR 리뷰, 수정, 승인을 정책 파일로 묶은 세 에이전트](readings/blogs/[20261123]%20Anthropic_Claude_Ship_PR리뷰_수정_승인_에이전트.md) (Claude 블로그)
 - `2026-11-23` [OrionBelt Ontology Builder: Java 없이 브라우저에서 쓰는 OWL, SKOS 온톨로지 워크벤치](readings/repos/[20251125]%20ralforion_orionbelt-ontology-builder_브라우저_OWL_SKOS_온톨로지_워크벤치.md) (GitHub)
@@ -201,6 +202,7 @@ MCP, 멀티 에이전트, 도구 선택, 에이전트를 돌리는 인프라.
 
 | 날짜 | 레포 | 조직 | 태그 |
 |------|------|------|------|
+| 2026-12-17 | [Rattle: 실행 파일의 바이트까지 증명하는 Rust 계열 언어와 증명 보조기 AnTT, x86 형식 모델](readings/repos/[20261217]%20anthropics_rattle_실행파일까지_검증하는_Rust계열_언어.md) | anthropics | `#FormalVerification` `#VerifiedCompiler` `#ProofAssistant` `#Rust` `#AIGeneratedCode` |
 | 2026-11-06 | [auto-ontology-mcp: NVIDIA Auto Ontology 시맨틱 레이어를 LLM 없이 MCP 서버로, 개인 지식 저장소까지](readings/repos/[20261106]%20gogoymh_auto-ontology-mcp_MCP_시맨틱레이어_개인지식저장소.md) | gogoymh | `#Ontology` `#SemanticLayer` `#TextToSQL` `#MCP` `#KnowledgeBase` |
 | 2026-11-04 | [SelfGraph: 어떤 그래프 DB 위에서도 버전 관리되는 에이전트용 지식 그래프 SDK](readings/repos/[20261104]%20hydra-db_selfgraph_버전되는_에이전트용_지식그래프_SDK.md) | hydra-db | `#KnowledgeGraph` `#Ontology` `#AgentMemory` `#Temporal` `#EntityResolution` |
 | 2026-10-30 | [Forward Deployed Engineer Roadmap: 고객 현장 AI 엔지니어 학습 순서와 블로그 140편](readings/repos/[20261030]%20amitshekhariitbhu_forward-deployed-engineer-roadmap_FDE_학습로드맵.md) | amitshekhariitbhu | `#ForwardDeployedEngineer` `#LearningRoadmap` `#AIEngineering` `#VoiceAgent` `#LLMEvaluation` |
