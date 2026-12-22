@@ -35,8 +35,8 @@ def main():
     ax.set(xlim=(0, 1080), ylim=(1080, 0))
     ax.axis("off")
     t = lambda x, y, s, size, c=INK, **k: ax.text(x, y, s, fontsize=size, color=c, va="center", **k)
-    t(70, 105, "문서를 지운 그래프는", 38, weight="bold")
-    t(70, 170, "새로 만든 그래프와 얼마나 같을까", 38, weight="bold")
+    t(70, 105, "문서를 지운 그래프와", 38, weight="bold")
+    t(70, 170, "새로 만든 그래프의 일치율", 38, weight="bold")
     t(70, 238, "양쪽에 모두 있는 엔티티 이름의 비율", 23, SUB)
     for i, (label, sub, v, c) in enumerate(rows):
         y = 335 + i * 200
