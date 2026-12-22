@@ -1,0 +1,374 @@
+{
+ "negative_one_doc_left": {
+  "fingerprint_equal": false,
+  "tables": {
+   "documents": {
+    "after_delete": 91,
+    "fresh": 90,
+    "only_after_delete": 1,
+    "only_fresh": 0
+   },
+   "chunks": {
+    "after_delete": 91,
+    "fresh": 90,
+    "only_after_delete": 1,
+    "only_fresh": 0
+   },
+   "entities": {
+    "after_delete": 644,
+    "fresh": 636,
+    "only_after_delete": 9,
+    "only_fresh": 1
+   },
+   "aliases": {
+    "after_delete": 660,
+    "fresh": 652,
+    "only_after_delete": 9,
+    "only_fresh": 1
+   },
+   "mentions": {
+    "after_delete": 692,
+    "fresh": 683,
+    "only_after_delete": 9,
+    "only_fresh": 0
+   },
+   "facts": {
+    "after_delete": 359,
+    "fresh": 357,
+    "only_after_delete": 2,
+    "only_fresh": 0
+   },
+   "fact_sources": {
+    "after_delete": 359,
+    "fresh": 357,
+    "only_after_delete": 2,
+    "only_fresh": 0
+   },
+   "synonyms": {
+    "after_delete": 139,
+    "fresh": 139,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "forms": {
+    "after_delete": 701,
+    "fresh": 692,
+    "only_after_delete": 9,
+    "only_fresh": 0
+   },
+   "form_links": {
+    "after_delete": 17,
+    "fresh": 17,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   }
+  },
+  "vectors": {
+   "chunks": {
+    "common": 90,
+    "one_side_only": 1,
+    "bit_equal": 90,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "entities": {
+    "common": 636,
+    "one_side_only": 8,
+    "bit_equal": 636,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "aliases": {
+    "common": 652,
+    "one_side_only": 8,
+    "bit_equal": 652,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "facts": {
+    "common": 357,
+    "one_side_only": 2,
+    "bit_equal": 357,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   }
+  },
+  "stale_fact_ids": [],
+  "graph": {
+   "nodes": 726,
+   "edges": 1154,
+   "node_diff": 9,
+   "edge_diff": 11,
+   "weight_diff": 0,
+   "max_weight_diff": 0.0
+  },
+  "entity_groups": {
+   "fresh": 636,
+   "diff": 8
+  },
+  "topics_kmeans": {
+   "fresh": 8,
+   "same": 0
+  },
+  "retrieval": {
+   "questions": 30,
+   "top10_same_order": 11,
+   "top5_same_set": 24,
+   "top1_same": 29,
+   "top5_mean_overlap": 0.9533
+  },
+  "store_identical": false
+ },
+ "same_order_twice": {
+  "fingerprint_equal": true,
+  "tables": {
+   "documents": {
+    "after_delete": 90,
+    "fresh": 90,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "chunks": {
+    "after_delete": 90,
+    "fresh": 90,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "entities": {
+    "after_delete": 636,
+    "fresh": 636,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "aliases": {
+    "after_delete": 652,
+    "fresh": 652,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "mentions": {
+    "after_delete": 683,
+    "fresh": 683,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "facts": {
+    "after_delete": 357,
+    "fresh": 357,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "fact_sources": {
+    "after_delete": 357,
+    "fresh": 357,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "synonyms": {
+    "after_delete": 139,
+    "fresh": 139,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "forms": {
+    "after_delete": 692,
+    "fresh": 692,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "form_links": {
+    "after_delete": 17,
+    "fresh": 17,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   }
+  },
+  "vectors": {
+   "chunks": {
+    "common": 90,
+    "one_side_only": 0,
+    "bit_equal": 90,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "entities": {
+    "common": 636,
+    "one_side_only": 0,
+    "bit_equal": 636,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "aliases": {
+    "common": 652,
+    "one_side_only": 0,
+    "bit_equal": 652,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "facts": {
+    "common": 357,
+    "one_side_only": 0,
+    "bit_equal": 357,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   }
+  },
+  "stale_fact_ids": [],
+  "graph": {
+   "nodes": 726,
+   "edges": 1154,
+   "node_diff": 0,
+   "edge_diff": 0,
+   "weight_diff": 0,
+   "max_weight_diff": 0.0
+  },
+  "entity_groups": {
+   "fresh": 636,
+   "diff": 0
+  },
+  "topics_kmeans": {
+   "fresh": 8,
+   "same": 8
+  },
+  "retrieval": {
+   "questions": 30,
+   "top10_same_order": 30,
+   "top5_same_set": 30,
+   "top1_same": 30,
+   "top5_mean_overlap": 1.0
+  },
+  "store_identical": true
+ },
+ "shuffled_batch16": {
+  "fingerprint_equal": true,
+  "tables": {
+   "documents": {
+    "after_delete": 90,
+    "fresh": 90,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "chunks": {
+    "after_delete": 90,
+    "fresh": 90,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "entities": {
+    "after_delete": 636,
+    "fresh": 636,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "aliases": {
+    "after_delete": 652,
+    "fresh": 652,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "mentions": {
+    "after_delete": 683,
+    "fresh": 683,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "facts": {
+    "after_delete": 357,
+    "fresh": 357,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "fact_sources": {
+    "after_delete": 357,
+    "fresh": 357,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "synonyms": {
+    "after_delete": 139,
+    "fresh": 139,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "forms": {
+    "after_delete": 692,
+    "fresh": 692,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "form_links": {
+    "after_delete": 17,
+    "fresh": 17,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   }
+  },
+  "vectors": {
+   "chunks": {
+    "common": 90,
+    "one_side_only": 0,
+    "bit_equal": 90,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "entities": {
+    "common": 636,
+    "one_side_only": 0,
+    "bit_equal": 636,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "aliases": {
+    "common": 652,
+    "one_side_only": 0,
+    "bit_equal": 652,
+    "max_abs_diff": 0.0,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   },
+   "facts": {
+    "common": 357,
+    "one_side_only": 0,
+    "bit_equal": 356,
+    "max_abs_diff": 1.5669502317905426e-07,
+    "over_1e-5": 0,
+    "min_cosine_over": null
+   }
+  },
+  "stale_fact_ids": [],
+  "graph": {
+   "nodes": 726,
+   "edges": 1154,
+   "node_diff": 0,
+   "edge_diff": 0,
+   "weight_diff": 0,
+   "max_weight_diff": 0.0
+  },
+  "entity_groups": {
+   "fresh": 636,
+   "diff": 0
+  },
+  "topics_kmeans": {
+   "fresh": 8,
+   "same": 0
+  },
+  "retrieval": {
+   "questions": 30,
+   "top10_same_order": 30,
+   "top5_same_set": 30,
+   "top1_same": 30,
+   "top5_mean_overlap": 1.0
+  },
+  "store_identical": true
+ }
+}

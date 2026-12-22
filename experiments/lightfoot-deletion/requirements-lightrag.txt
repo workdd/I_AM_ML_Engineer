@@ -1,0 +1,7 @@
+# LightRAG side, in its own virtualenv (Python 3.13)
+lightrag-hku==1.5.7
+openai==2.54.0
+torch==2.14.1
+sentence-transformers==6.1.0
+pandas==3.0.6
+pyarrow==26.0.0

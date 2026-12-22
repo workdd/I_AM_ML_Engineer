@@ -1,0 +1,16 @@
+{
+ "run": "D",
+ "temperature": 0.0,
+ "model": "llama3.2:3b",
+ "chunks": 100,
+ "model_calls": 100,
+ "cached": 0,
+ "seconds": 366.4,
+ "input_tokens": 45336,
+ "output_tokens": 14844,
+ "parse_errors": 0,
+ "truncated": 0,
+ "empty": 0,
+ "entities_per_chunk": 1.98,
+ "facts_per_chunk": 3.99
+}

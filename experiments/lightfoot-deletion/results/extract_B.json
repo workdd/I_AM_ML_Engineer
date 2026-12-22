@@ -1,0 +1,16 @@
+{
+ "run": "B",
+ "temperature": "unset (Ollama default)",
+ "model": "llama3.2:3b",
+ "chunks": 100,
+ "model_calls": 100,
+ "cached": 0,
+ "seconds": 409.9,
+ "input_tokens": 45336,
+ "output_tokens": 13993,
+ "parse_errors": 0,
+ "truncated": 0,
+ "empty": 0,
+ "entities_per_chunk": 2.99,
+ "facts_per_chunk": 3.34
+}

@@ -1,0 +1,190 @@
+{
+ "delete_first": {
+  "store_identical": true,
+  "fingerprint_equal": true,
+  "delete": {
+   "seconds": 0.003,
+   "model_calls": 0
+  },
+  "tables": {
+   "documents": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "chunks": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "entities": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "aliases": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "mentions": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "facts": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "fact_sources": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "synonyms": {
+    "after_delete": 0,
+    "fresh": 0,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "forms": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "form_links": {
+    "after_delete": 0,
+    "fresh": 0,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   }
+  },
+  "fact_vector": {
+   "common": 1,
+   "one_side_only": 0,
+   "bit_equal": 0,
+   "max_abs_diff": 0.05491391196846962,
+   "over_1e-5": 1,
+   "min_cosine_over": 0.8972919583320618
+  },
+  "cosine_to_text_of_first": {
+   "after_delete": 1.0000001192092896,
+   "fresh": 0.8972919583320618
+  },
+  "cosine_to_text_of_second": {
+   "after_delete": 0.8972919583320618,
+   "fresh": 1.0
+  },
+  "question_score": {
+   "question": "Who signed a confidential settlement with a former employer?",
+   "after_delete": 0.6050870418548584,
+   "fresh": 0.3921282887458801
+  },
+  "evidence_after_delete": [
+   "joined Hanbit Labs in March as head of research"
+  ]
+ },
+ "delete_second": {
+  "store_identical": true,
+  "fingerprint_equal": true,
+  "delete": {
+   "seconds": 0.002,
+   "model_calls": 0
+  },
+  "tables": {
+   "documents": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "chunks": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "entities": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "aliases": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "mentions": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "facts": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "fact_sources": {
+    "after_delete": 1,
+    "fresh": 1,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "synonyms": {
+    "after_delete": 0,
+    "fresh": 0,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "forms": {
+    "after_delete": 2,
+    "fresh": 2,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   },
+   "form_links": {
+    "after_delete": 0,
+    "fresh": 0,
+    "only_after_delete": 0,
+    "only_fresh": 0
+   }
+  },
+  "fact_vector": {
+   "common": 1,
+   "one_side_only": 0,
+   "bit_equal": 0,
+   "max_abs_diff": 1.4156103134155273e-07,
+   "over_1e-5": 0,
+   "min_cosine_over": null
+  },
+  "cosine_to_text_of_first": {
+   "after_delete": 1.0000001192092896,
+   "fresh": 1.0000001192092896
+  },
+  "cosine_to_text_of_second": {
+   "after_delete": 0.8972919583320618,
+   "fresh": 0.897291898727417
+  },
+  "question_score": {
+   "question": "Who signed a confidential settlement with a former employer?",
+   "after_delete": 0.6050870418548584,
+   "fresh": 0.6050870418548584
+  },
+  "evidence_after_delete": [
+   "joined Hanbit Labs after a confidential settlement"
+  ]
+ }
+}
