@@ -38,6 +38,7 @@ ML 관련 참고할만한 논문, 기술 블로그, 오픈소스를 읽고 정�
 
 최근에 추가한 노트입니다. 주제별 전체 목록은 그 아래에 있습니다.
 
+- `2026-12-22` [3분 걸리는 백테스트를 2초로: SQLite에서 Parquet과 Polars 스트리밍으로](readings/blogs/[20261218]%20헨리의퀀트대학_백테스트_가속_Parquet_Polars_스트리밍.md) (헨리의 퀀트대학)
 - `2026-12-21` [Rattle: 실행 파일의 바이트까지 증명하는 Rust 계열 언어와 증명 보조기 AnTT, x86 형식 모델](readings/repos/[20261217]%20anthropics_rattle_실행파일까지_검증하는_Rust계열_언어.md) (GitHub)
 - `2026-11-30` [Open Ontologies: 온톨로지 변경 계획과 검증 가능한 추론 증명서](readings/repos/[20260309]%20fabio-rovai_open-ontologies_온톨로지_변경계획과_검증가능한_추론.md) (GitHub, ef583f5 기준 갱신, NVIDIA Auto Ontology 비교 추가)
 - `2026-11-25` [Anthropic Claude Ship: PR 리뷰, 수정, 승인을 정책 파일로 묶은 세 에이전트](readings/blogs/[20261123]%20Anthropic_Claude_Ship_PR리뷰_수정_승인_에이전트.md) (Claude 블로그)
@@ -187,6 +188,7 @@ MCP, 멀티 에이전트, 도구 선택, 에이전트를 돌리는 인프라.
 
 | 날짜 | 제목 | 출처 | 태그 |
 |------|------|------|------|
+| 2026-12-18 | [3분 걸리는 백테스트를 2초로: SQLite에서 Parquet과 Polars 스트리밍으로](readings/blogs/[20261218]%20헨리의퀀트대학_백테스트_가속_Parquet_Polars_스트리밍.md) | 헨리의 퀀트대학 | `#Parquet` `#Polars` `#DuckDB` `#SQLite` `#ColumnarStorage` `#백테스트` |
 | 2026-11-16 | [Palantir Foundry Markings: 데이터를 따라 전파되는 필수 접근 제어](readings/blogs/[20261116]%20Palantir_Foundry_Markings_데이터를_따라가는_필수접근제어.md) | Palantir Foundry 문서 | `#AccessControl` `#DataGovernance` `#MandatoryAccessControl` `#DataLineage` `#PII` |
 | 2026-10-26 | [Anthropic S-1: 상장 신고서로 본 매출, 컴퓨트, 지배구조](readings/blogs/[20261026]%20Anthropic_S-1_상장신고서_요약.md) | SEC EDGAR | `#Anthropic` `#IPO` `#LLM비즈니스` `#Compute` `#지배구조` |
 | 2026-10-13 | [동네 치과 AX 전환기: 로컬 LLM으로 전화·보험 서류·경영 리포트 자동화](readings/blogs/[20261013]%20동네치과_AX전환기_로컬LLM_업무자동화.md) | 아카라이브 AI 로컬 홈랩 | `#로컬LLM` `#DGXSpark` `#OCR` `#사람평가` `#교차검증` |
