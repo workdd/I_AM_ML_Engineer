@@ -38,6 +38,7 @@ ML 관련 참고할만한 논문, 기술 블로그, 오픈소스를 읽고 정�
 
 최근에 추가한 노트입니다. 주제별 전체 목록은 그 아래에 있습니다.
 
+- `2026-12-23` [Lightfoot: 문서를 지워도 새로 만든 것과 같은 GraphRAG (직접 검증 포함)](readings/papers/[20261107]%20Lightfoot_Exact_Model-Free_Document_Deletion_GraphRAG.md) (arXiv)
 - `2026-12-22` [3분 걸리는 백테스트를 2초로: SQLite에서 Parquet과 Polars 스트리밍으로](readings/blogs/[20261218]%20헨리의퀀트대학_백테스트_가속_Parquet_Polars_스트리밍.md) (헨리의 퀀트대학)
 - `2026-12-21` [Rattle: 실행 파일의 바이트까지 증명하는 Rust 계열 언어와 증명 보조기 AnTT, x86 형식 모델](readings/repos/[20261217]%20anthropics_rattle_실행파일까지_검증하는_Rust계열_언어.md) (GitHub)
 - `2026-11-30` [Open Ontologies: 온톨로지 변경 계획과 검증 가능한 추론 증명서](readings/repos/[20260309]%20fabio-rovai_open-ontologies_온톨로지_변경계획과_검증가능한_추론.md) (GitHub, ef583f5 기준 갱신, NVIDIA Auto Ontology 비교 추가)
@@ -100,6 +101,7 @@ GraphRAG 관련 오픈소스 저장소 38개를 용도별로 나눈 목록은 [G
 | 날짜 | 제목 | 출처 | 태그 |
 |------|------|------|------|
 | 2026-11-09 | [토스 AI-Ready Data: 표준 마트 위에 온톨로지를 얹고 골든셋으로 관리하는 데이터 의미 층](readings/blogs/[20261109]%20토스_AI-Ready_Data_온톨로지_시맨틱레이어.md) | 토스 채용 아티클 (Data 시리즈) | `#KnowledgeGraph` `#Ontology` `#SemanticLayer` `#TextToSQL` `#GoldenSet` |
+| 2026-11-07 | [Lightfoot: 문서를 지워도 새로 만든 것과 같은 GraphRAG](readings/papers/[20261107]%20Lightfoot_Exact_Model-Free_Document_Deletion_GraphRAG.md) | arXiv | `#GraphRAG` `#DocumentDeletion` `#Provenance` `#HippoRAG2` `#LightRAG` |
 | 2026-10-20 | [MariaDB OQGRAPH: 엣지 테이블 위의 SQL 그래프 연산 엔진과 Apache AGE 비교](readings/blogs/[20261020]%20MariaDB_OQGRAPH_SQL_그래프엔진_AGE비교.md) | MariaDB 공식 문서 | `#GraphDB` `#OQGRAPH` `#ApacheAGE` `#ShortestPath` `#SQL` |
 | 2026-10-15 | [OntoBricks로 이해하는 온톨로지 ①: 시맨틱 레이어, 온톨로지, 지식 그래프](readings/blogs/[20261015]%20OntoBricks_온톨로지_개념_지식그래프_첫걸음.md) | 티스토리 (일주일만 하면 ...) | `#Ontology` `#OWL` `#KnowledgeGraph` `#SemanticLayer` `#Databricks` |
 | 2026-10-14 | [카카오페이증권 if(kakao)26: 사건 중심 지식 그래프와 근거·가정을 나눠 말하는 금융 에이전트](readings/blogs/[20261014]%20카카오페이증권_ifkakao26_지식그래프_설명가능_금융에이전트.md) | if(kakao)26 발표 (카카오페이증권) | `#KnowledgeGraph` `#Ontology` `#FinanceAgent` `#ExplainableAI` `#Groundedness` |
@@ -267,6 +269,7 @@ MCP, 멀티 에이전트, 도구 선택, 에이전트를 돌리는 인프라.
 | 분류 | 노트북 |
 |------|--------|
 | ML/DL 기초 | [Gradient Descent](experiments/basics/01_gradient_descent.ipynb), [Activation](experiments/basics/02_activation_functions.ipynb), [Backprop](experiments/basics/03_backpropagation.ipynb), [Regularization](experiments/basics/04_regularization.ipynb), [BatchNorm](experiments/basics/05_batch_norm.ipynb), [PCA](experiments/basics/06_pca.ipynb) |
+| GraphRAG | [Lightfoot 문서 삭제 검증](experiments/lightfoot-deletion/) (논문 주장 재현, LightRAG 비교) |
 | Transformer | [Attention → Mini GPT](experiments/transformer/) (8개 노트북, [08_mini_gpt](experiments/transformer/08_mini_gpt.ipynb) 에서 Decoding Strategies 포함) |
 
 ## Repository Structure

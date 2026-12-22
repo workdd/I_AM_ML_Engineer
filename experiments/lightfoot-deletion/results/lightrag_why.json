@@ -1,0 +1,184 @@
+{
+ "random_1": {
+  "entities": 352,
+  "differ": 4,
+  "keep_text_only_in_deleted_docs": 0,
+  "rows": [
+   {
+    "entity": "<source_entity>",
+    "type": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "<target_entity>",
+    "type": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "Location",
+    "type": [
+     "losalamos",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 3,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "World Film Company",
+    "type": [
+     "organization",
+     "organization"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   }
+  ]
+ },
+ "shared_entity_1": {
+  "entities": 350,
+  "differ": 3,
+  "keep_text_only_in_deleted_docs": 0,
+  "rows": [
+   {
+    "entity": "<Deshin Shekpa>",
+    "type": [
+     "person",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 0,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "United States",
+    "type": [
+     "organization",
+     "country"
+    ],
+    "extra_descriptions": 0,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "World Film Company",
+    "type": [
+     "organization",
+     "organization"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   }
+  ]
+ },
+ "random_2": {
+  "entities": 362,
+  "differ": 6,
+  "keep_text_only_in_deleted_docs": 2,
+  "rows": [
+   {
+    "entity": "<Deshin Shekpa>",
+    "type": [
+     "person",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 0,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "<source_entity>",
+    "type": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": [
+     "<relation_description>"
+    ]
+   },
+   {
+    "entity": "<target_entity>",
+    "type": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": [
+     "<relation_description>"
+    ]
+   },
+   {
+    "entity": "Queen Victoria",
+    "type": [
+     "other",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 0,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "World Film Company",
+    "type": [
+     "organization",
+     "organization"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "Yongle Emperor",
+    "type": [
+     "person",
+     "UNKNOWN"
+    ],
+    "extra_descriptions": 2,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   }
+  ]
+ },
+ "shared_entity_2": {
+  "entities": 351,
+  "differ": 2,
+  "keep_text_only_in_deleted_docs": 0,
+  "rows": [
+   {
+    "entity": "Location",
+    "type": [
+     "losalamos",
+     "losalamos"
+    ],
+    "extra_descriptions": 0,
+    "missing_descriptions": 1,
+    "extra_only_in_deleted_docs": []
+   },
+   {
+    "entity": "World Film Company",
+    "type": [
+     "organization",
+     "organization"
+    ],
+    "extra_descriptions": 1,
+    "missing_descriptions": 0,
+    "extra_only_in_deleted_docs": []
+   }
+  ]
+ }
+}

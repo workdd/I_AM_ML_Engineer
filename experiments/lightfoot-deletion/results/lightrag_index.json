@@ -1,0 +1,10 @@
+{
+ "model": "llama3.2:3b",
+ "processed": 100,
+ "submitted": 100,
+ "seconds": 1961.4,
+ "model_calls": 202,
+ "summary_calls": 0,
+ "entities": 389,
+ "relations": 134
+}

@@ -1,0 +1,58 @@
+{
+ "set": "random_1",
+ "first_store": "after deletion",
+ "first": {
+  "seconds": 1.6,
+  "model_calls": 0,
+  "summary_calls": 0,
+  "not_replayed": 0,
+  "status": [
+   "success",
+   "success",
+   "success",
+   "success",
+   "success",
+   "success",
+   "success",
+   "success",
+   "success",
+   "success"
+  ]
+ },
+ "fresh_90": {
+  "processed": 90,
+  "seconds": 8.0,
+  "model_calls": 0,
+  "summary_calls": 0,
+  "not_replayed": 0
+ },
+ "entities": {
+  "after_delete": 352,
+  "fresh": 352,
+  "only_after_delete": 0,
+  "only_fresh": 0,
+  "source_differs": 0,
+  "type_differs": 1,
+  "desc_differs": 4,
+  "desc_set_differs": 4
+ },
+ "relations": {
+  "after_delete": 120,
+  "fresh": 120,
+  "only_after_delete": 0,
+  "only_fresh": 0,
+  "source_differs": 0,
+  "weight_differs": 0,
+  "keywords_differs": 0,
+  "desc_differs": 0,
+  "desc_set_differs": 0
+ },
+ "retrieval": {
+  "questions": 30,
+  "answered_first": 30,
+  "answered_fresh": 30,
+  "top10_same_order": 30,
+  "top5_same_set": 30
+ },
+ "questions_returning_a_deleted_doc": 0
+}
