@@ -61,5 +61,6 @@ semantic FK 마다 어떻게 정해졌는지(method, containment, vector distanc
 | 코드 | main 마이그레이션 첫 줄 `# SPDX-FileCopyrightText: Copyright (c) 2026 workdd` |
 | PR 본문 | #952 본문에 #645, #674 크레딧 |
 | 이슈 | #663 "Reported by @workdd in #260, with a reference implementation in #645" |
+| LinkedIn | [기여 후기 게시글](https://www.linkedin.com/feed/update/urn:li:activity:7541000033182203904/) (2026-12-22) |
 
 커밋을 새로 쓰는 대체 PR은 원작자 커밋이 빠지기 쉽습니다. 이 레포에서도 #764가 #647을 대체할 때 커밋 기록에 #647 공로가 남지 않았습니다. 반대로 #868은 #799의 커밋을 "unchanged, with its author" 그대로 살렸습니다. #952는 처음에 커밋을 새로 썼다가, 요청을 받고 co-author를 추가했습니다.
