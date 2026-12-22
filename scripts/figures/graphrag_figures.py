@@ -170,6 +170,7 @@ def pr_by_dataset(table: list[list[float]]) -> list[float]:
 # 를 그대로 옮겼다. 논문 본문(α=0.7, 노드 자원 합)과 다르다: α=0.8, θ=0.3, 3홉 이하, 엣지 가중 평균.
 
 FLOW_ALPHA, FLOW_THETA = 0.8, 0.3
+PAPER_ALPHA = 0.7  # 논문 Implementation Details. θ 는 값이 없다
 FLOW_EDGES = [("A", "H"), ("H", "T"), ("H", "D"), ("D", "T"), ("A", "B"), ("B", "C"),
               ("C", "T"), ("H", "x1"), ("H", "x2")]
 
@@ -193,6 +194,24 @@ def candidate_paths(edges, source, target, max_hops=3):
 
     dfs(source, [source], 0)
     return found
+
+
+def paper_scores(edges, paths, source, alpha=PAPER_ALPHA):
+    """논문 식 (2)와 (4). 비순환 그래프에서 들어오는 자원을 모두 더한 뒤 전파하고, θ 중단은 뺀다."""
+    out: dict[str, list[str]] = {}
+    indeg: dict[str, int] = {}
+    for u, v in edges:
+        out.setdefault(u, []).append(v)
+        indeg[v] = indeg.get(v, 0) + 1
+    res, queue = {source: 1.0}, [source]
+    while queue:
+        u = queue.pop(0)
+        for v in out.get(u, []):
+            res[v] = res.get(v, 0.0) + alpha * res[u] / len(out[u])
+            indeg[v] -= 1
+            if not indeg[v]:
+                queue.append(v)
+    return {tuple(p): sum(res[n] for n in p) / (len(p) - 1) for p in paths}
 
 
 def flow_weights(paths, source, target, alpha=FLOW_ALPHA, theta=FLOW_THETA):
@@ -220,6 +239,7 @@ def flow_weights(paths, source, target, alpha=FLOW_ALPHA, theta=FLOW_THETA):
 from svgkit import BLUE, fmt, make_doc, ramp, t  # noqa: E402
 
 doc = make_doc(GEN_NOTE)
+pr_doc = make_doc(GEN_NOTE.replace(" · ", ", "))
 
 
 # ---------------------------------------------------------------- RAGSearch 그림
@@ -409,7 +429,7 @@ def fig_pr_winrate():
             body.append(t(sx(v) + 12, y + 4, f"{v:.2f}%", "b"))
             y += rowh
     h = y_end + 52
-    return doc(w, h, "PathRAG 승률: 모두 50%를 넘지만 폭은 좁다",
+    return pr_doc(w, h, "PathRAG 승률: 모두 50%를 넘지만 폭은 좁음",
                "GPT-4o-mini가 두 답을 쌍으로 비교한 승률. 6개 데이터셋 × 5개 평가 축 평균",
                body, "출처: PathRAG (arXiv:2502.14902) Table 1-3에서 계산, PathRAG-lt는 본문 수치")
 
@@ -442,8 +462,8 @@ def fig_pr_heatmap():
     lr = pr_by_dataset(PR_T1["LightRAG"])
     body.append(t(300, y + 11, f"아래로 갈수록 강한 기준선입니다. LightRAG 행은 {min(lr):.1f}~{max(lr):.1f}%입니다.", "t2", size=12))
     h = y + 76
-    return doc(w, h, "기준선 × 데이터셋별 PathRAG 승률",
-               "평가 축 5개(포괄성·다양성·논리성·관련성·일관성) 평균",
+    return pr_doc(w, h, "기준선 × 데이터셋별 PathRAG 승률",
+               "평가 축 5개(포괄성, 다양성, 논리성, 관련성, 일관성) 평균",
                body, "출처: PathRAG (arXiv:2502.14902) Table 1에서 계산")
 
 
@@ -458,8 +478,8 @@ def fig_pr_tokens():
         body.append(f'<line class="grid" x1="{sx(v):.1f}" y1="{top - 10}" x2="{sx(v):.1f}" y2="{top + rowh * 3 - 16}"/>')
         body.append(t(sx(v), top + rowh * 3, f"{v // 1000}k", "mu", "middle"))
     note = {"LightRAG": "기준",
-            "PathRAG-lt": f"토큰 {1 - PR_T6['PathRAG-lt'] / PR_T6['LightRAG']:.2%} 절감 · 승률 {PR_LT_VS_LIGHTRAG}%",
-            "PathRAG": f"토큰 {1 - PR_T6['PathRAG'] / PR_T6['LightRAG']:.2%} 절감 · 승률 {pr_avg(PR_T1['LightRAG']):.2f}%"}
+            "PathRAG-lt": f"토큰 {1 - PR_T6['PathRAG-lt'] / PR_T6['LightRAG']:.2%} 절감, 승률 {PR_LT_VS_LIGHTRAG}%",
+            "PathRAG": f"토큰 {1 - PR_T6['PathRAG'] / PR_T6['LightRAG']:.2%} 절감, 승률 {pr_avg(PR_T1['LightRAG']):.2f}%"}
     for i, (k, v) in enumerate(PR_T6.items()):
         y = top + i * rowh
         cls = "faintf" if k == "LightRAG" else "s1f"
@@ -467,7 +487,7 @@ def fig_pr_tokens():
         body.append(f'<rect class="{cls}" x="{x0}" y="{y}" width="{sx(v) - x0:.1f}" height="22" rx="4"/>')
         body.append(t(sx(v) + 8, y + 16, f"{v:,}", "b"))
         body.append(t(sx(v) + 60, y + 16, note[k], "t2", size=12))
-    return doc(w, h, "질의당 토큰: LightRAG 대비",
+    return pr_doc(w, h, "LightRAG 대비 질의당 토큰",
                "PathRAG는 N=40, K=15, PathRAG-lt는 N=20, K=5. 승률은 각각의 LightRAG 대비 값",
                body, "출처: PathRAG (arXiv:2502.14902) Table 6, Table 1")
 
@@ -480,7 +500,7 @@ def fig_pr_flow():
     on_path = {(a, b) for p in paths for a, b in zip(p, p[1:])}
     pos = {"A": (90, 300), "H": (290, 210), "T": (560, 300), "D": (450, 160),
            "B": (230, 400), "C": (420, 400), "x1": (200, 130), "x2": (310, 115)}
-    W, H = 860, 570
+    W, H = 900, 590
     body = []
     body.append('<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
                 '<path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink2)"/></marker>'
@@ -507,7 +527,7 @@ def fig_pr_flow():
                     f'style="stroke-width:{3 if hot else 1.6}" marker-end="url(#{mk})"/>')
         wv = w_.get((a, b))
         mx, my = (pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2
-        label = fmt(wv, 2) if wv is not None else "0 · 중단"
+        label = fmt(wv, 2) if wv is not None else "0 (중단)"
         tw = 8 * len(label) + 10
         body.append(f'<rect class="bg" x="{mx - tw / 2:.1f}" y="{my - 11:.1f}" width="{tw}" height="20" rx="4"/>')
         body.append(t(mx, my + 4, label, "b" if hot else "t2", "middle", size=12.5))
@@ -522,21 +542,25 @@ def fig_pr_flow():
     # 오른쪽 점수표
     px = 630
     body.append(t(px, 170, "후보 경로 (3홉 이하)", "b"))
-    body.append(t(px, 190, "점수 = 경로 엣지 가중치의 평균", "mu"))
+    body.append(t(px + 180, 190, "공개 코드", "b", "end", size=12))
+    body.append(t(px + 240, 190, "논문 식", "t2", "end", size=12))
+    paper = paper_scores(FLOW_EDGES, paths, "A")
     for i, (p, s) in enumerate(sorted(scores.items(), key=lambda kv: -kv[1])):
         yy = 222 + i * 30
         hot = p == best
         body.append(t(px, yy, " → ".join(p), "b" if hot else "", size=13))
-        body.append(t(px + 200, yy, fmt(s, 3), "b" if hot else "t2", "end", size=13))
-    body.append(t(px, 222 + len(scores) * 30 + 6, "채택 = 파란 경로", "t2", size=12))
+        body.append(t(px + 180, yy, fmt(s, 3), "b" if hot else "t2", "end", size=13))
+        body.append(t(px + 240, yy, fmt(paper[p], 3), "b" if paper[p] == max(paper.values()) else "t2", "end", size=13))
+    body.append(t(px, 222 + len(scores) * 30 + 6, "파란 경로 = 공개 코드의 1위", "t2", size=12))
     # 계산 규칙
     ry = 470
-    body.append(t(24, ry, f"A에서 나가는 엣지는 1 ÷ (A의 갈래 수)로 시작하고, 한 홉마다 × α({FLOW_ALPHA}) ÷ (다음 노드의 갈래 수)로 줄어듭니다.", "t2", size=12.5))
+    body.append(t(24, ry, f"공개 코드: A에서 나가는 엣지는 1 ÷ (A의 갈래 수)로 시작하고, 한 홉마다 × α({FLOW_ALPHA}) ÷ (다음 노드의 갈래 수)로 줄어듭니다.", "t2", size=12.5))
     body.append(t(24, ry + 20, f"가중치가 θ({FLOW_THETA}) 이하인 엣지에서는 더 전파하지 않습니다. 갈래 수는 A와 T 사이 후보 경로에서만 셉니다.", "t2", size=12.5))
-    body.append(t(24, ry + 40, "2홉인 A→H→T가 H의 갈림 때문에 약해지고, 3홉이지만 갈림 없는 A→B→C→T가 채택됩니다.", "t2", size=12.5))
-    return doc(W, H, "흐름 전파 예시: 짧은 경로보다 갈림 없는 경로",
-               "PathRAG 공개 코드(operate.py)의 경로 점수 계산을 그대로 옮겨 계산한 값",
-               body, "출처: BUPT-GAMMA/PathRAG PathRAG/operate.py bfs_weighted_paths 이식, 예시 그래프는 임의 구성")
+    body.append(t(24, ry + 40, "공개 코드에서는 갈림 없는 3홉 A→B→C→T가 1위입니다. 짧은 경로에 유리한 논문 식에서는 2홉 A→H→T가 1위입니다.", "t2", size=12.5))
+    body.append(t(24, ry + 60, f"논문 식: 노드 자원 합 ÷ 엣지 수, α = {PAPER_ALPHA}. θ는 논문에 값이 없어 중단 없이 계산했습니다.", "t2", size=12.5))
+    return pr_doc(W, H, "흐름 전파 예시: 공개 코드와 논문 식의 1위 경로가 다름",
+               "그림의 엣지 숫자와 파란 경로는 공개 코드(operate.py)의 계산을 옮긴 값",
+               body, "출처: BUPT-GAMMA/PathRAG PathRAG/operate.py bfs_weighted_paths 이식, 논문 식 (2)와 (4). 예시 그래프는 임의 구성")
 
 
 # ---------------------------------------------------------------- 데이터: GraphRAG-Bench (arXiv:2506.05690)

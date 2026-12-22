@@ -40,6 +40,31 @@ def test_flow_example_prefers_unbranched_path():
     assert w[("H", "T")] == pytest.approx(0.2)
     assert ("D", "T") not in w  # H→D 가 θ 이하라 전파 중단
     assert max(scores, key=scores.get) == ("A", "B", "C", "T")
+    assert scores[("A", "B", "C", "T")] == pytest.approx(0.407, abs=1e-3)
+
+
+def test_flow_example_paper_formula_prefers_short_path():
+    paths = g.candidate_paths(g.FLOW_EDGES, "A", "T")
+    paper = g.paper_scores(g.FLOW_EDGES, paths, "A")
+    assert paper[("A", "H", "T")] == pytest.approx(0.813, abs=1e-3)
+    assert paper[("A", "B", "C", "T")] == pytest.approx(0.624, abs=1e-3)
+    assert paper[("A", "H", "D", "T")] == pytest.approx(0.562, abs=1e-3)
+    assert max(paper, key=paper.get) == ("A", "H", "T")
+    # 갈림 없는 사슬 1, 2, 3홉과 이웃 10개로 갈라지는 2홉 (노트 본문 수치)
+    chain = [("a", "b"), ("b", "c"), ("c", "d")]
+    got = [g.paper_scores(chain, [tuple("abcd"[:n])], "a")[tuple("abcd"[:n])] for n in (2, 3, 4)]
+    assert got == pytest.approx([1.7, 1.095, 0.844], abs=1e-3)
+    wide = [("a", "b"), ("b", "c")] + [("a", f"x{i}") for i in range(9)]
+    assert g.paper_scores(wide, [("a", "b", "c")], "a")[("a", "b", "c")] == pytest.approx(0.56, abs=1e-3)
+
+
+def test_pathrag_lowest_win_rate_cells():
+    def low(table):
+        return min((v, g.PR_DIMS[i], g.PR_DATASETS[j]) for i, d in enumerate(table) for j, v in enumerate(d))
+
+    assert low(g.PR_T1["HippoRAG"]) == (52.8, "논리성", "SQuALITY")
+    assert min(low(t)[0] for t in g.PR_T1.values()) == 52.8
+    assert low(g.PR_T1["LightRAG"])[0] == 53.6
 
 
 @pytest.mark.parametrize("name", list(g.FIGURES))

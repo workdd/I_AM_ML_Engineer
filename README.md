@@ -38,6 +38,7 @@ ML 관련 참고할만한 논문, 기술 블로그, 오픈소스를 읽고 정�
 
 최근에 추가한 노트입니다. 주제별 전체 목록은 그 아래에 있습니다.
 
+- `2026-12-23` [PathRAG: 이웃을 다 넣지 말고 경로만 넣는 GraphRAG](readings/papers/[20260928]%20PathRAG_Pruning_Graph_RAG_with_Relational_Paths.md) (arXiv / AAAI 2026, 논문과 공개 코드 재대조 후 수정)
 - `2026-12-23` [Lightfoot: 문서를 지워도 새로 만든 것과 같은 GraphRAG (직접 검증 포함)](readings/papers/[20261107]%20Lightfoot_Exact_Model-Free_Document_Deletion_GraphRAG.md) (arXiv)
 - `2026-12-22` [3분 걸리는 백테스트를 2초로: SQLite에서 Parquet과 Polars 스트리밍으로](readings/blogs/[20261218]%20헨리의퀀트대학_백테스트_가속_Parquet_Polars_스트리밍.md) (헨리의 퀀트대학)
 - `2026-12-21` [Rattle: 실행 파일의 바이트까지 증명하는 Rust 계열 언어와 증명 보조기 AnTT, x86 형식 모델](readings/repos/[20261217]%20anthropics_rattle_실행파일까지_검증하는_Rust계열_언어.md) (GitHub)
@@ -89,7 +90,6 @@ ML 관련 참고할만한 논문, 기술 블로그, 오픈소스를 읽고 정�
 - `2026-10-01` [Why Does PTQ Work: 4비트로 깎아도 LLM이 버티는 이유](readings/papers/[20261001]%20Why_Does_Post-Training_Quantization_Work.md) (arXiv)
 - `2026-09-29` [GraphRAG-Bench: RAG에 그래프는 언제 필요한가](readings/papers/[20260929]%20GraphRAG-Bench_When_to_use_Graphs_in_RAG.md) (arXiv / ICLR 2026)
 - `2026-09-28` [RAGSearch: 에이전트 검색 시대에도 GraphRAG가 필요한가](readings/papers/[20260928]%20RAGSearch_Do_We_Still_Need_GraphRAG.md) (arXiv)
-- `2026-09-28` [PathRAG: 이웃을 다 넣지 말고 경로만 넣는 GraphRAG](readings/papers/[20260928]%20PathRAG_Pruning_Graph_RAG_with_Relational_Paths.md) (arXiv / AAAI 2026)
 
 ### 그래프와 지식 표현
 

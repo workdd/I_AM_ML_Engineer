@@ -14,7 +14,7 @@ text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif
 </style>
 <rect class="bg" x="0" y="0" width="800" height="388" rx="10"/>
 <text x="24.0" y="34.0" text-anchor="start" class="ttl">기준선 × 데이터셋별 PathRAG 승률</text>
-<text x="24.0" y="55.0" text-anchor="start" class="sub">평가 축 5개(포괄성·다양성·논리성·관련성·일관성) 평균</text>
+<text x="24.0" y="55.0" text-anchor="start" class="sub">평가 축 5개(포괄성, 다양성, 논리성, 관련성, 일관성) 평균</text>
 <text x="204.0" y="88.0" text-anchor="middle" class="t2" style="font-size:12px">Legal</text>
 <text x="304.0" y="88.0" text-anchor="middle" class="t2" style="font-size:12px">History</text>
 <text x="404.0" y="88.0" text-anchor="middle" class="t2" style="font-size:12px">Biology</text>
@@ -117,5 +117,5 @@ text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif
 <text x="278.0" y="342.0" text-anchor="end" class="mu">72%</text>
 <text x="300.0" y="323.0" text-anchor="start" class="t2" style="font-size:12px">아래로 갈수록 강한 기준선입니다. LightRAG 행은 54.3~61.8%입니다.</text>
 <text x="24.0" y="362.0" text-anchor="start" class="mu">출처: PathRAG (arXiv:2502.14902) Table 1에서 계산</text>
-<text x="24.0" y="377.0" text-anchor="start" class="mu">생성: python scripts/figures/graphrag_figures.py · 손으로 고치지 말 것</text>
+<text x="24.0" y="377.0" text-anchor="start" class="mu">생성: python scripts/figures/graphrag_figures.py, 손으로 고치지 말 것</text>
 </svg>
